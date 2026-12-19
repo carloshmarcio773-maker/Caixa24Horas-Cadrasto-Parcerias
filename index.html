@@ -135,6 +135,15 @@
   .msg-ok{display:none;background:#E6F4EA;color:var(--ok);border:1px solid #B7E1C1;border-radius:12px;padding:28px;text-align:center;font-size:16px;font-weight:700}
   .msg-ok .icon{font-size:48px;margin-bottom:10px;display:block}
 
+  /* ===== BLOCO: USUÁRIO JÁ CADASTRADO ===== */
+  .registered-box{max-width:440px;margin:0 auto;text-align:center;padding:10px 0 4px}
+  .registered-box .reg-icon{width:88px;height:88px;border-radius:50%;background:#FFF3E0;display:grid;place-items:center;margin:0 auto 20px}
+  .registered-box .reg-icon svg{width:48px;height:48px;fill:#E65100}
+  .registered-box h3{font-family:'Bree Serif',serif;font-size:26px;line-height:1.25;margin-bottom:10px;font-weight:400}
+  .registered-box p{font-size:14px;color:var(--text-soft);line-height:1.6;margin-bottom:24px}
+  .registered-box .btn-next{width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+  .registered-box .btn-next svg{width:20px;height:20px;fill:#fff;flex-shrink:0}
+
   .trust-row{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:24px;padding:12px 0;border-top:1px dashed var(--gray-border);border-bottom:1px dashed var(--gray-border)}
   .trust-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-soft);font-weight:700}
   .trust-item svg{width:16px;height:16px;fill:var(--ok);flex-shrink:0}
@@ -269,9 +278,6 @@
   #chatbot_falar_com_teo{position:fixed;bottom:20px;right:20px;z-index:150;background:var(--red);color:#fff;border:none;border-radius:999px;padding:10px 22px 10px 12px;display:flex;align-items:center;gap:10px;cursor:pointer;box-shadow:0 8px 24px rgba(218,41,28,.4);font-family:inherit;font-weight:700;font-size:14px}
   #chatbot_falar_com_teo:hover{background:var(--red-dark)}
   #chatbot_falar_com_teo img{width:44px;height:44px}
-  #float-cta{position:fixed;bottom:20px;left:20px;z-index:150;background:var(--red);color:#fff;padding:14px 24px;border-radius:999px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(218,41,28,.4);transition:.15s;cursor:pointer;border:none;font-family:inherit}
-  #float-cta:hover{background:var(--red-dark);transform:translateY(-2px)}
-  #float-cta svg{width:18px;height:18px;fill:#fff}
   #wa-float{position:fixed;bottom:92px;right:20px;z-index:150;width:56px;height:56px;background:#25D366;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 20px rgba(37,211,102,.45);transition:.15s}
   #wa-float:hover{transform:scale(1.08)}
   #wa-float svg{width:30px;height:30px;fill:#fff}
@@ -334,7 +340,6 @@
     .custon_box_varejo{grid-template-columns:1fr}
     footer .row{grid-template-columns:1fr}
     .header-cta{padding:8px 12px;font-size:12px}
-    #float-cta{padding:11px 16px;font-size:12px;bottom:14px;left:12px}
     #chatbot_falar_com_teo{padding:8px 14px 8px 8px}
     #chatbot_falar_com_teo img{width:36px;height:36px}
     .cta-bar .container{flex-direction:column;text-align:center}
@@ -352,6 +357,7 @@
     .locked-icon svg{width:44px;height:44px}
     .step-nav{flex-direction:column-reverse}
     .btn-back{order:1}
+    .registered-box h3{font-size:22px}
   }
 </style>
 </head>
@@ -486,7 +492,7 @@
     <div class="cad-header">
       <span class="txt-apoio">Cadastro de parceiro</span>
       <h2 class="titulo-principal">Ganhe comissão com o Banco24Horas</h2>
-      <p class="paragrafo-padrao">Responda algumas perguntas rápidas e nossa equipe entrará em contato. Leva menos de 2 minutos.</p>
+      <p class="paragrafo-padrao" id="cadSubtitle">Responda algumas perguntas rápidas e nossa equipe entrará em contato. Leva menos de 2 minutos.</p>
     </div>
 
     <div class="card-cad">
@@ -502,6 +508,19 @@
       </div>
 
       <div id="msgErro" class="msg-erro"></div>
+
+      <!-- ===== ESTADO: JÁ CADASTRADO ===== -->
+      <div id="registeredBox" class="registered-box" style="display:none">
+        <div class="reg-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        </div>
+        <h3>Você já é um parceiro cadastrado!</h3>
+        <p>Seu cadastro já foi enviado. Para acompanhar o processo do seu caixa Banco24Horas, é obrigatório baixar o app e ativar as notificações.</p>
+        <button type="button" class="btn-next" id="btnOpenAppModal">
+          <svg viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.203 12l2.495-2.495zM5.864 2.658L16.802 8.99l-2.302 2.302-8.636-8.634z"/></svg>
+          Baixar o app e continuar
+        </button>
+      </div>
 
       <form id="formCad" novalidate>
 
@@ -943,12 +962,7 @@
   <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
 </a>
 
-<a href="#cadastro" id="float-cta" title="Quero ser parceiro">
-  <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
-  Quero ser parceiro
-</a>
-
-<!-- ===== MODAL SIMPLIFICADO ===== -->
+<!-- ===== MODAL ===== -->
 <div id="locked-modal" role="dialog" aria-modal="true" aria-labelledby="lockedTitle">
   <div class="locked-card">
     <div class="locked-icon">
@@ -979,6 +993,49 @@
   const WORKER_URL = 'https://b24h-partner.SEU-USUARIO.workers.dev';
   const STORAGE_KEY = 'b24h_app_downloaded';
 
+  /* ===== DETECÇÃO DE CADASTRO JÁ REALIZADO ===== */
+  function isRegistered() {
+    try {
+      if (localStorage.getItem(STORAGE_KEY) === '1') return true;
+      if (sessionStorage.getItem('b24h_user_data')) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  function showRegisteredState() {
+    const form = document.getElementById('formCad');
+    if (form) form.style.display = 'none';
+    const prog = document.querySelector('.fstep-progress');
+    if (prog) prog.style.display = 'none';
+    const trust = document.querySelector('.trust-row');
+    if (trust) trust.style.display = 'none';
+    const err = document.getElementById('msgErro');
+    if (err) err.style.display = 'none';
+    const ok = document.getElementById('msgOk');
+    if (ok) ok.style.display = 'none';
+    const regBox = document.getElementById('registeredBox');
+    if (regBox) regBox.style.display = 'block';
+    const subtitle = document.getElementById('cadSubtitle');
+    if (subtitle) subtitle.textContent = 'Seu cadastro já foi recebido. Baixe o app para acompanhar o processo.';
+  }
+
+  /* ===== MODAL ===== */
+  const lockedModal = document.getElementById('locked-modal');
+  const continueAfterApp = document.getElementById('continueAfterApp');
+  let modalFromRegistered = false;
+
+  function openModal(fromRegistered) {
+    modalFromRegistered = !!fromRegistered;
+    lockedModal.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    lockedModal.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  /* ===== MENU ===== */
   const menu = document.getElementById('v2-menu');
   document.getElementById('v2-header__menu').addEventListener('click', () => menu.classList.add('open'));
   document.getElementById('v2-menu__close').addEventListener('click', () => menu.classList.remove('open'));
@@ -991,6 +1048,17 @@
     });
   });
 
+  /* ===== LINKS PARA O CADASTRO — SE JÁ CADASTRADO, ABRE O POP-UP ===== */
+  document.querySelectorAll('a[href="#cadastro"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      if (isRegistered()) {
+        e.preventDefault();
+        openModal(true);
+      }
+    });
+  });
+
+  /* ===== BUSCA ===== */
   const searchBox = document.getElementById('v2-header__search');
   const toggleSearch = document.getElementById('v2-header__toggle-search');
   if (toggleSearch) toggleSearch.addEventListener('click', () => {
@@ -998,6 +1066,7 @@
     if (searchBox.classList.contains('open')) searchBox.querySelector('input').focus();
   });
 
+  /* ===== FORMULÁRIO MULTI-STEP ===== */
   const fsteps = Array.from(document.querySelectorAll('.fstep'));
   const totalSteps = fsteps.length;
   let currentStep = 0;
@@ -1238,22 +1307,20 @@
 
     try { sessionStorage.setItem('b24h_user_data', JSON.stringify(payload)); } catch(e) {}
 
-    document.getElementById('locked-modal').classList.add('show');
-    document.body.style.overflow = 'hidden';
+    openModal(false);
   }
 
   document.getElementById('btnSubmitFinal').addEventListener('click', validateAndSubmit);
   document.getElementById('formCad').addEventListener('submit', e => e.preventDefault());
 
-  const lockedModal = document.getElementById('locked-modal');
-  const continueAfterApp = document.getElementById('continueAfterApp');
-
   function showSuccess() {
     lockedModal.classList.remove('show');
     document.body.style.overflow = '';
     document.getElementById('formCad').style.display = 'none';
-    document.querySelector('.fstep-progress').style.display = 'none';
-    document.querySelector('.trust-row').style.display = 'none';
+    const prog = document.querySelector('.fstep-progress');
+    if (prog) prog.style.display = 'none';
+    const trust = document.querySelector('.trust-row');
+    if (trust) trust.style.display = 'none';
     msgOk.style.display = 'block';
     msgOk.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
@@ -1269,7 +1336,13 @@
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && lockedModal.classList.contains('show')) {
       if (localStorage.getItem(STORAGE_KEY) === '1') {
-        showSuccess();
+        if (modalFromRegistered) {
+          closeModal();
+          modalFromRegistered = false;
+          showRegisteredState();
+        } else {
+          showSuccess();
+        }
       }
     }
   });
@@ -1288,6 +1361,12 @@
     }
   });
 
+  /* ===== BOTÃO DO BLOCO "JÁ CADASTRADO" ===== */
+  const btnOpenAppModal = document.getElementById('btnOpenAppModal');
+  if (btnOpenAppModal) {
+    btnOpenAppModal.addEventListener('click', () => openModal(true));
+  }
+
   document.querySelectorAll('.fstep input:not([type=checkbox]):not([type=radio])').forEach(input => {
     input.addEventListener('keydown', e => {
       if (e.key === 'Enter') {
@@ -1298,8 +1377,14 @@
     });
   });
 
-  showStep(0);
+  /* ===== INICIALIZAÇÃO ===== */
+  if (isRegistered()) {
+    showRegisteredState();
+  } else {
+    showStep(0);
+  }
 
+  /* ===== FAQ ===== */
   document.querySelectorAll('.faq-q').forEach(btn => {
     btn.addEventListener('click', () => {
       const item = btn.parentElement;
@@ -1309,6 +1394,7 @@
     });
   });
 
+  /* ===== VÍDEO ===== */
   const videoThumb = document.getElementById('videoThumb');
   if (videoThumb) {
     videoThumb.addEventListener('click', () => {
@@ -1316,6 +1402,7 @@
     });
   }
 
+  /* ===== CONTADORES ===== */
   const countEls = document.querySelectorAll('[data-count]');
   const co = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -1336,6 +1423,7 @@
   }, { threshold: 0.3 });
   countEls.forEach(el => co.observe(el));
 
+  /* ===== SIMULADOR ===== */
   const simRange = document.getElementById('saquesRange');
   const saquesVal = document.getElementById('saquesVal');
   const comissaoMes = document.getElementById('comissaoMes');
