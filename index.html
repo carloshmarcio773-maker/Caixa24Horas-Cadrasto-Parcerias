@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ganhe comissão com o Banco24Horas no seu estabelecimento</title>
+<meta name="description" content="Ganhe comissão em cada saque realizado no seu estabelecimento. Cadastro rápido em 2 minutos, análise em 48h, sem custo de adesão.">
+<link rel="shortcut icon" href="https://www.banco24horas.com.br/images/favicons/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.banco24horas.com.br/images/favicons/favicon-32x32.png">
+<link rel="preload" href="https://www.banco24horas.com.br/fonts/Banco24Horas-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://www.banco24horas.com.br/fonts/Banco24Horas-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Roboto&display=swap">
+
+<style>
+  @font-face{font-family:'Banco24Horas';src:url('https://www.banco24horas.com.br/fonts/Banco24Horas-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Banco24Horas';src:url('https://www.banco24horas.com.br/fonts/Banco24Horas-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+
+  :root{
+    --red:#DA291C; --red-dark:#B71C10; --orange:#FF6900;
+    --dark-blue:#1C2B39; --text:#2E2E2D; --text-soft:#6B7280;
+    --gray-bg:#F5F5F5; --gray-border:#E0E0E0; --white:#FFFFFF;
+    --ok:#1E8E3E; --err:#D93025; --shadow:0 6px 24px rgba(0,0,0,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Banco24Horas','Roboto',Arial,sans-serif;color:var(--text);line-height:1.55;background:var(--white);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{max-width:1200px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:'Bree Serif','Banco24Horas',serif;font-weight:400;color:var(--text)}
+
+  #v2-header{position:sticky;top:0;z-index:100;background:var(--white);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  #v2-header__top-menu{display:flex;justify-content:flex-end;gap:28px;padding:10px 0;border-bottom:1px solid var(--gray-border);font-size:13px}
+  #v2-header__top-menu a{color:var(--text-soft);padding:4px 0;border-bottom:2px solid transparent;transition:.15s}
+  #v2-header__top-menu a:hover{color:var(--red)}
+  #v2-header__top-menu a.ativo-menu{color:var(--red);border-bottom-color:var(--red);font-weight:700}
+  #v2-header__bottom{padding:14px 0}
+  #v2-header__bottom .d-flex{display:flex;justify-content:space-between;align-items:center;gap:20px}
+  #logo img{height:40px}
+  #v2-header__page-menu{display:flex;gap:24px;margin-left:32px}
+  #v2-header__page-menu a{font-size:14px;color:var(--text);font-weight:700;transition:.15s}
+  #v2-header__page-menu a:hover{color:var(--red)}
+  #v2-header__search{display:flex;align-items:center;gap:10px}
+  #v2-header__search img{width:22px;cursor:pointer}
+  #v2-header__search input{width:0;padding:0;border:none;border-bottom:1.5px solid transparent;font-size:14px;outline:none;transition:.25s;background:transparent;font-family:inherit}
+  #v2-header__search.open input{width:180px;padding:6px 4px;border-bottom-color:var(--red)}
+  #v2-header__menu{background:none;border:none;cursor:pointer;padding:0;display:none}
+  #v2-header__menu img{width:26px}
+  .header-cta{display:inline-block;background:var(--red);color:#fff;padding:11px 22px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap;transition:.15s;box-shadow:0 4px 14px rgba(218,41,28,.3)}
+  .header-cta:hover{background:var(--red-dark);transform:translateY(-1px)}
+
+  #v2-menu{position:fixed;top:0;right:0;width:320px;max-width:88vw;height:100vh;background:var(--dark-blue);color:#fff;z-index:200;transform:translateX(100%);transition:transform .3s ease;overflow-y:auto;padding:24px}
+  #v2-menu.open{transform:translateX(0)}
+  #v2-menu__top > .d-flex{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+  #v2-menu__logo img{height:34px}
+  #v2-menu__close{background:none;border:none;cursor:pointer}
+  #v2-menu__close img{width:24px;filter:invert(1)}
+  #v2-menu__nav ul{list-style:none}
+  #v2-menu__nav > ul > li{border-bottom:1px solid rgba(255,255,255,.1)}
+  #v2-menu__nav > ul > li > a,#v2-menu__nav > ul > li > div > button{display:block;width:100%;text-align:left;padding:14px 0;color:#fff;font-size:15px;font-weight:700;background:none;border:none;cursor:pointer;font-family:inherit}
+  .dropdown-content{display:none;padding:0 0 12px 12px}
+  .dropdown.open .dropdown-content{display:block}
+  .dropdown-content a{display:block;padding:8px 0;font-size:14px;color:#B8C7D9}
+  .dropdown-content a:hover{color:var(--orange)}
+  .dropdown-content a.ativo{color:var(--orange);font-weight:700}
+  #v2-menu__bottom{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
+  #v2-menu__bottom > .d-flex{display:flex;justify-content:space-between;align-items:center}
+  #v2-menu__tecban img{height:22px}
+  #v2-menu__lang{display:flex;gap:12px;font-size:13px;font-weight:700}
+  #v2-menu__lang a{color:#fff;opacity:.7}
+  #v2-menu__lang a:hover{opacity:1;color:var(--orange)}
+
+  .banner_only_image img{width:100%;height:auto}
+  .cta-bar{background:linear-gradient(90deg,var(--red) 0%,#E85A1F 100%);color:#fff;padding:14px 20px}
+  .cta-bar .container{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .cta-bar p{font-size:15px;font-weight:700;margin:0;line-height:1.35}
+  .cta-bar p small{display:block;font-weight:400;font-size:12px;opacity:.9;margin-top:3px}
+  .cta-bar .cta-bar-btn{background:#fff;color:var(--red);padding:10px 22px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;transition:.15s}
+  .cta-bar .cta-bar-btn:hover{background:var(--dark-blue);color:#fff}
+  .urgency-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.2);color:#fff;padding:4px 12px;border-radius:999px;font-size:11px;font-weight:700;margin-bottom:6px}
+
+  #cadastro{background:var(--gray-bg);padding:52px 0}
+  #cadastro .container{max-width:720px}
+  .cad-header{text-align:center;margin-bottom:28px}
+  .cad-header .titulo-principal{font-size:32px;line-height:1.15;margin-bottom:12px}
+  .cad-header .paragrafo-padrao{font-size:15px;color:var(--text-soft);max-width:540px;margin:0 auto;line-height:1.6}
+  .card-cad{background:var(--white);border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,.1);padding:36px 32px 32px;position:relative;overflow:hidden}
+  .card-cad::before{content:"";position:absolute;top:0;left:0;width:100%;height:6px;background:linear-gradient(90deg,var(--red),var(--orange))}
+
+  .fstep-progress{margin-bottom:28px}
+  .fstep-progress-bar{height:6px;background:var(--gray-border);border-radius:3px;overflow:hidden;margin-bottom:8px}
+  .fstep-progress-fill{height:100%;background:linear-gradient(90deg,var(--red),var(--orange));transition:width .4s ease;border-radius:3px}
+  .fstep-progress-text{font-size:12px;color:var(--text-soft);text-align:center;font-weight:700}
+  .fstep-progress-text strong{color:var(--red)}
+
+  .fstep{display:none}
+  .fstep.active_c{display:block;animation:slideIn .35s ease}
+  @keyframes slideIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+
+  .fstep-icon{font-size:44px;text-align:center;margin-bottom:10px;line-height:1}
+  .fstep h3{font-family:'Bree Serif',serif;font-size:24px;text-align:center;margin-bottom:8px;color:var(--text);line-height:1.25;font-weight:400}
+  .fstep-sub{text-align:center;font-size:14px;color:var(--text-soft);margin-bottom:26px}
+
+  .fstep .campo{max-width:420px;margin:0 auto 16px}
+  .fstep .campo label{display:block;font-size:13px;font-weight:700;color:var(--text);margin-bottom:6px}
+  .fstep .campo label .obrig{color:var(--red)}
+  .fstep .campo input,.fstep .campo select{width:100%;padding:14px 16px;border:1.5px solid var(--gray-border);border-radius:12px;font-size:15px;background:var(--white);color:var(--text);font-family:inherit;transition:.15s}
+  .fstep .campo input:focus,.fstep .campo select:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px rgba(218,41,28,.12)}
+  .fstep .campo input::placeholder{color:#9CA3AF}
+
+  .fstep .tipo-pessoa{display:flex;gap:12px;max-width:420px;margin:0 auto 16px}
+  .fstep .tipo-pessoa label{flex:1;margin:0;cursor:pointer}
+  .fstep .tipo-pessoa input{display:none}
+  .fstep .tipo-pessoa span{display:block;text-align:center;padding:16px 12px;border:1.5px solid var(--gray-border);border-radius:12px;font-size:14px;font-weight:700;color:var(--text-soft);transition:.15s}
+  .fstep .tipo-pessoa input:checked + span{background:var(--red);border-color:var(--red);color:#fff}
+
+  .fstep .termos{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--text-soft);max-width:420px;margin:0 auto 16px;padding:12px;background:var(--gray-bg);border-radius:10px}
+  .fstep .termos input{width:18px;height:18px;margin-top:2px;accent-color:var(--red);flex:0 0 18px}
+  .fstep .termos a{color:var(--red);font-weight:700}
+
+  .address-summary{max-width:420px;margin:0 auto 16px;padding:14px 16px;background:#F0F9FF;border:1px solid #BAE6FD;border-radius:10px;font-size:14px;color:var(--text)}
+  .address-summary strong{display:block;font-size:15px;color:var(--dark-blue);margin-bottom:4px}
+  .address-summary div{line-height:1.5}
+
+  .step-nav{display:flex;gap:12px;max-width:420px;margin:24px auto 0}
+  .btn-next{flex:1;padding:15px;background:var(--red);color:#fff;border:none;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s}
+  .btn-next:hover{background:var(--red-dark)}
+  .btn-next:active{transform:scale(.99)}
+  .btn-back{padding:15px 22px;background:transparent;color:var(--text-soft);border:1.5px solid var(--gray-border);border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s}
+  .btn-back:hover{border-color:var(--red);color:var(--red)}
+
+  .msg-erro{display:none;background:#FEE9E7;color:var(--err);border:1px solid #F8C9C4;border-radius:10px;padding:12px 14px;font-size:13px;font-weight:700;margin-bottom:16px;text-align:center;max-width:420px;margin-left:auto;margin-right:auto}
+  .msg-ok{display:none;background:#E6F4EA;color:var(--ok);border:1px solid #B7E1C1;border-radius:12px;padding:28px;text-align:center;font-size:16px;font-weight:700}
+  .msg-ok .icon{font-size:48px;margin-bottom:10px;display:block}
+
+  .trust-row{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:24px;padding:12px 0;border-top:1px dashed var(--gray-border);border-bottom:1px dashed var(--gray-border)}
+  .trust-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-soft);font-weight:700}
+  .trust-item svg{width:16px;height:16px;fill:var(--ok);flex-shrink:0}
+
+  .cnpj-info-card{max-width:420px;margin:0 auto 18px;background:#F0F9FF;border:1.5px solid #BAE6FD;border-radius:14px;padding:18px 20px;font-size:13px;color:var(--text);animation:slideIn .3s ease}
+  .cnpj-info-card h4{font-family:'Bree Serif',serif;font-size:17px;color:var(--dark-blue);margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .cnpj-info-card h4 .badge-ativa{display:inline-block;background:#E6F4EA;color:var(--ok);font-size:11px;padding:3px 10px;border-radius:999px;font-family:'Banco24Horas',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+  .cnpj-info-card h4 .badge-ativa.suspensa{background:#FEE9E7;color:var(--err)}
+  .cnpj-info-row{display:flex;gap:8px;padding:5px 0;border-bottom:1px dashed #D6EAF8}
+  .cnpj-info-row:last-child{border-bottom:none}
+  .cnpj-info-row .lbl{color:var(--text-soft);font-weight:700;min-width:110px;flex-shrink:0}
+  .cnpj-info-row .val{color:var(--text);flex:1;word-break:break-word}
+  .cnpj-loading{text-align:center;padding:16px;color:var(--text-soft);font-size:13px;font-weight:700}
+  .cnpj-loading .spinner{display:inline-block;width:18px;height:18px;border:2.5px solid var(--gray-border);border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-right:8px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .proof-bar{background:var(--white);border-bottom:1px solid var(--gray-border);padding:28px 0}
+  .proof-bar .container{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .proof-item{text-align:center;padding:8px;border-right:1px solid var(--gray-border)}
+  .proof-item:last-child{border-right:none}
+  .proof-item strong{display:block;font-size:30px;color:var(--red);font-weight:700;font-family:'Bree Serif',serif;line-height:1}
+  .proof-item span{font-size:11px;color:var(--text-soft);text-transform:uppercase;letter-spacing:.5px;margin-top:8px;display:block;font-weight:700}
+
+  section{padding:64px 0}
+  .txt-apoio{color:var(--red);font-family:'Banco24Horas','Roboto',sans-serif;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;display:block}
+  .titulo-principal{font-family:'Bree Serif','Banco24Horas',serif;font-size:32px;line-height:1.15;color:var(--text);margin-bottom:16px}
+  .paragrafo-padrao{font-size:15px;color:var(--text-soft);line-height:1.6}
+
+  #aumente-as-suas-vendas-com-o-banco24horas{background:var(--white)}
+  #aumente-as-suas-vendas-com-o-banco24horas .row{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:56px}
+  #aumente-as-suas-vendas-com-o-banco24horas .image-container{text-align:center}
+  .custon_box_varejo{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .card-seguro{background:var(--gray-bg);border-radius:14px;padding:26px 22px;text-align:center;transition:.2s}
+  .card-seguro:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+  .card-seguro img{height:52px;margin:0 auto 16px}
+  .card-seguro .titulo-principal{font-size:18px;margin-bottom:8px}
+  .card-seguro .paragrafo-padrao{font-size:13px}
+
+  #banco24-varejo{background:var(--dark-blue);color:#fff;padding:80px 0}
+  #banco24-varejo .row{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+  #banco24-varejo .info-container span{color:var(--orange);font-family:'Banco24Horas','Roboto',sans-serif;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:10px}
+  #banco24-varejo .titulo-principal{color:#fff;font-size:30px;margin-bottom:16px}
+  #banco24-varejo .paragrafo-padrao{color:#D6E1EE;margin-bottom:22px}
+  .busca-mapa{display:inline-block;background:var(--red);color:#fff;padding:13px 28px;border-radius:999px;font-size:14px;font-weight:700;transition:.15s}
+  .busca-mapa:hover{background:var(--red-dark)}
+  .box-caixa{text-align:center}
+  .box-caixa img{max-height:340px;margin:0 auto}
+
+  #uma-parceria-de-sucesso-{background:var(--white)}
+  #uma-parceria-de-sucesso- .row{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  #uma-parceria-de-sucesso- .video-wrap{aspect-ratio:16/9;position:relative}
+  .btn-vermelho-saiba{display:inline-block;background:var(--red);color:#fff;padding:14px 30px;border-radius:999px;font-size:14px;font-weight:700;margin-top:22px;transition:.15s}
+  .btn-vermelho-saiba:hover{background:var(--red-dark)}
+  .video-thumb{position:relative;width:100%;height:100%;min-height:340px;border-radius:12px;overflow:hidden;cursor:pointer;background-size:cover;background-position:center}
+  .video-thumb::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.25);transition:.2s}
+  .video-thumb:hover::after{background:rgba(0,0,0,.5)}
+  .video-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:76px;height:76px;background:var(--red);border-radius:50%;display:grid;place-items:center;z-index:2;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:.2s}
+  .video-thumb:hover .video-play{transform:translate(-50%,-50%) scale(1.1)}
+  .video-play svg{width:30px;height:30px;fill:#fff;margin-left:4px}
+
+  .testimonials{background:var(--white)}
+  .testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .testimonial{background:var(--gray-bg);border-radius:16px;padding:28px 24px;position:relative;transition:.2s}
+  .testimonial:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+  .testimonial::before{content:'"';position:absolute;top:8px;right:20px;font-size:80px;color:var(--red);opacity:.15;font-family:'Bree Serif',serif;line-height:1}
+  .testimonial-stars{color:#FFB800;font-size:14px;margin-bottom:12px;letter-spacing:2px}
+  .testimonial p{font-size:14px;color:var(--text);line-height:1.6;margin-bottom:18px;font-style:italic}
+  .testimonial-author{display:flex;align-items:center;gap:12px}
+  .testimonial-avatar{width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px;flex-shrink:0}
+  .testimonial-name{font-size:14px;font-weight:700;color:var(--text)}
+  .testimonial-role{font-size:12px;color:var(--text-soft)}
+
+  #simulador{background:var(--dark-blue);color:#fff;padding:72px 0}
+  #simulador .titulo-principal,#simulador .paragrafo-padrao{color:#fff}
+  #simulador .txt-apoio{color:var(--orange)}
+  .sim-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:40px 32px;max-width:620px;margin:32px auto 0;text-align:center}
+  .sim-control{margin-bottom:32px}
+  .sim-control label{display:block;font-size:16px;margin-bottom:16px;font-weight:700}
+  .sim-control label strong{color:var(--orange);font-size:24px;font-family:'Bree Serif',serif}
+  .sim-control input[type=range]{width:100%;height:8px;border-radius:4px;background:rgba(255,255,255,.2);appearance:none;-webkit-appearance:none;outline:none;cursor:pointer}
+  .sim-control input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--red);cursor:pointer;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+  .sim-control input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--red);cursor:pointer;border:3px solid #fff}
+  .sim-result{margin-bottom:20px}
+  .sim-label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.7);margin-bottom:8px;font-weight:700}
+  .sim-amount{font-family:'Bree Serif',serif;font-size:48px;color:var(--orange);display:inline-block;line-height:1}
+  .sim-period{font-size:18px;color:rgba(255,255,255,.7)}
+  .sim-disclaimer{font-size:11px;color:rgba(255,255,255,.5);max-width:420px;margin:0 auto;line-height:1.5}
+
+  .faq{background:var(--gray-bg)}
+  .faq-list{max-width:820px;margin:0 auto}
+  .faq-item{background:var(--white);border-radius:12px;margin-bottom:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  .faq-q{width:100%;padding:20px 24px;background:none;border:none;text-align:left;font-size:15px;font-weight:700;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:inherit}
+  .faq-q:hover{color:var(--red)}
+  .faq-q::after{content:'+';font-size:24px;color:var(--red);font-weight:400;transition:.2s;flex-shrink:0}
+  .faq-item.open .faq-q::after{transform:rotate(45deg)}
+  .faq-item.open .faq-q{color:var(--red)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 24px}
+  .faq-item.open .faq-a{max-height:400px;padding-bottom:20px}
+  .faq-a p{font-size:14px;color:var(--text-soft);line-height:1.7}
+
+  .banner-tecban{display:block;padding:0;margin:0}
+  .banner-tecban img{width:100%;height:auto}
+
+  footer{background:var(--dark-blue);color:#B8C7D9;padding:60px 0 32px;font-size:13px}
+  footer .row{display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
+  .txt-foot{color:#B8C7D9;font-size:13px;line-height:2.1;display:inline-block;transition:.15s}
+  .txt-foot:hover{color:var(--orange)}
+  footer strong{color:#fff;font-family:'Banco24Horas','Roboto',sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:14px}
+  .socialmedia ul{list-style:none;display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}
+  .socialmedia a{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);transition:.15s}
+  .socialmedia a:hover{background:var(--red)}
+  .socialmedia svg{width:18px;height:18px;fill:#fff}
+  .v2-btn--red{display:inline-block;background:var(--red);color:#fff;padding:10px 22px;border-radius:999px;font-size:13px;font-weight:700;margin-top:10px}
+  .v2-btn--red:hover{background:var(--red-dark)}
+  .info-contato-footer{margin-top:16px}
+  .baixapp-page{list-style:none;margin-top:14px}
+  .baixapp-page img{height:34px;display:inline-block}
+  .baixapp-page a{margin-right:8px}
+  #footer-lang-text{display:block;margin-top:22px;margin-bottom:8px}
+  #footer-lang{display:flex;gap:14px;font-weight:700}
+  #footer-lang a{color:#fff;opacity:.7}
+  #footer-lang a:hover{opacity:1;color:var(--orange)}
+
+  #copyright{background:#131E28;color:#8FA3B8;padding:24px 0;font-size:12px}
+  #copyright .row{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center}
+  #copyright figure img{height:34px}
+  .copytxt{color:#8FA3B8}
+  .copytxt:hover{color:var(--orange)}
+  #footer-link-moustache img{height:30px;opacity:.7}
+  #footer-link-moustache img:hover{opacity:1}
+
+  #chatbot_falar_com_teo{position:fixed;bottom:20px;right:20px;z-index:150;background:var(--red);color:#fff;border:none;border-radius:999px;padding:10px 22px 10px 12px;display:flex;align-items:center;gap:10px;cursor:pointer;box-shadow:0 8px 24px rgba(218,41,28,.4);font-family:inherit;font-weight:700;font-size:14px}
+  #chatbot_falar_com_teo:hover{background:var(--red-dark)}
+  #chatbot_falar_com_teo img{width:44px;height:44px}
+  #float-cta{position:fixed;bottom:20px;left:20px;z-index:150;background:var(--red);color:#fff;padding:14px 24px;border-radius:999px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(218,41,28,.4);transition:.15s;cursor:pointer;border:none;font-family:inherit}
+  #float-cta:hover{background:var(--red-dark);transform:translateY(-2px)}
+  #float-cta svg{width:18px;height:18px;fill:#fff}
+  #wa-float{position:fixed;bottom:92px;right:20px;z-index:150;width:56px;height:56px;background:#25D366;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 20px rgba(37,211,102,.45);transition:.15s}
+  #wa-float:hover{transform:scale(1.08)}
+  #wa-float svg{width:30px;height:30px;fill:#fff}
+
+  /* MODAL */
+  #locked-modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
+  #locked-modal.show{display:flex;animation:fadeIn .3s}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .locked-card{background:#fff;border-radius:24px;max-width:500px;width:100%;padding:44px 32px 32px;text-align:center;position:relative;overflow:hidden;animation:popIn .4s ease;max-height:95vh;overflow-y:auto}
+  @keyframes popIn{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+  .locked-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:6px;background:linear-gradient(90deg,var(--red),var(--orange))}
+  .locked-icon{width:88px;height:88px;border-radius:50%;background:#E6F4EA;display:grid;place-items:center;margin:0 auto 20px}
+  .locked-icon svg{width:56px;height:56px;fill:var(--ok)}
+  .locked-card h2{font-family:'Bree Serif',serif;font-size:28px;color:var(--text);margin-bottom:8px;line-height:1.2;font-weight:400}
+  .locked-highlight{display:inline-block;background:#FFF3E0;color:#E65100;padding:10px 18px;border-radius:10px;font-weight:700;font-size:13px;margin-bottom:18px;text-transform:uppercase;letter-spacing:.5px}
+  .locked-card p.locked-desc{font-size:14px;color:var(--text-soft);margin-bottom:24px;line-height:1.6}
+
+  .arrow-call{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:14px}
+  .arrow-call .emoji{font-size:30px;animation:bounce 1.2s infinite;line-height:1}
+  .arrow-call .text{font-size:13px;font-weight:800;color:#DA291C;text-transform:uppercase;letter-spacing:.5px;line-height:1.2;max-width:200px}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+  .dl-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:18px 24px;background:linear-gradient(135deg,#DA291C,#FF6900);color:#fff;border:none;border-radius:999px;font-size:16px;font-weight:800;letter-spacing:.3px;cursor:pointer;font-family:inherit;transition:.2s;box-shadow:0 8px 24px rgba(218,41,28,.35);margin-bottom:14px;text-decoration:none;animation:pulse 2s infinite}
+  .dl-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(218,41,28,.45);color:#fff}
+  .dl-btn:active{transform:translateY(0)}
+  .dl-btn svg{width:24px;height:24px;fill:#fff;flex-shrink:0}
+  @keyframes pulse{0%,100%{box-shadow:0 8px 24px rgba(218,41,28,.35)}50%{box-shadow:0 8px 24px rgba(218,41,28,.6),0 0 0 8px rgba(218,41,28,.15)}}
+
+  .locked-message{font-size:12px;color:var(--text-soft);margin-top:14px;line-height:1.5}
+
+  @media (max-width:992px){
+    #v2-header__page-menu{display:none}
+    #v2-header__menu{display:block}
+    #v2-header__search img{display:none}
+    #v2-header__top-menu{font-size:12px;gap:14px}
+    #aumente-as-suas-vendas-com-o-banco24horas .row{grid-template-columns:1fr;gap:32px}
+    .custon_box_varejo{grid-template-columns:repeat(2,1fr)}
+    #banco24-varejo .row{grid-template-columns:1fr;gap:32px;text-align:center}
+    #uma-parceria-de-sucesso- .row{grid-template-columns:1fr;gap:32px}
+    footer .row{grid-template-columns:repeat(2,1fr);gap:28px}
+    #copyright .row{grid-template-columns:1fr;text-align:center;justify-items:center}
+    .header-cta{padding:9px 16px;font-size:13px}
+    .proof-bar .container{grid-template-columns:repeat(2,1fr)}
+    .proof-item:nth-child(2){border-right:none}
+    .proof-item{border-bottom:1px solid var(--gray-border);padding:14px 8px}
+    .proof-item:nth-child(3),.proof-item:nth-child(4){border-bottom:none}
+    .testimonial-grid{grid-template-columns:1fr}
+    .faq-list{padding:0 10px}
+  }
+  @media (max-width:600px){
+    .titulo-principal{font-size:24px}
+    section{padding:44px 0}
+    #cadastro{padding:36px 0}
+    .card-cad{padding:26px 20px}
+    .cad-header .titulo-principal{font-size:24px}
+    .fstep h3{font-size:20px}
+    .fstep-icon{font-size:36px}
+    .fstep .campo{max-width:100%}
+    .fstep .tipo-pessoa,.step-nav,.address-summary,.fstep .termos,.cnpj-info-card{max-width:100%}
+    .custon_box_varejo{grid-template-columns:1fr}
+    footer .row{grid-template-columns:1fr}
+    .header-cta{padding:8px 12px;font-size:12px}
+    #float-cta{padding:11px 16px;font-size:12px;bottom:14px;left:12px}
+    #chatbot_falar_com_teo{padding:8px 14px 8px 8px}
+    #chatbot_falar_com_teo img{width:36px;height:36px}
+    .cta-bar .container{flex-direction:column;text-align:center}
+    .cta-bar .cta-bar-btn{width:100%;text-align:center}
+    .proof-item strong{font-size:22px}
+    .trust-row{gap:10px}
+    .trust-item{font-size:11px}
+    #wa-float{bottom:86px;right:14px;width:50px;height:50px}
+    #wa-float svg{width:26px;height:26px}
+    .sim-card{padding:28px 20px}
+    .sim-amount{font-size:38px}
+    .locked-card{padding:32px 22px 24px}
+    .locked-card h2{font-size:22px}
+    .locked-icon{width:72px;height:72px}
+    .locked-icon svg{width:44px;height:44px}
+    .step-nav{flex-direction:column-reverse}
+    .btn-back{order:1}
+  }
+</style>
+</head>
+<body>
+
+<header id="v2-header">
+  <div class="container">
+    <nav id="v2-header__top-menu">
+      <a href="https://www.banco24horas.com.br/para-voce/">Para você</a>
+      <a href="https://www.banco24horas.com.br/para-o-varejo/" class="ativo-menu">Para o seu negócio</a>
+      <a href="https://www.banco24horas.com.br/para-o-mercado-financeiro/">Para a instituição financeira</a>
+    </nav>
+  </div>
+  <div id="v2-header__bottom">
+    <div class="container">
+      <div class="d-flex">
+        <div style="display:flex;align-items:center">
+          <a id="logo" href="https://www.banco24horas.com.br/" title="Banco24Horas">
+            <img src="https://www.banco24horas.com.br/images/v2-logo-banco24horas.png" alt="Logo Banco24horas">
+          </a>
+          <nav id="v2-header__page-menu">
+            <a href="#cadastro">Quero ser um parceiro</a>
+            <a href="https://www.banco24horas.com.br/para-o-varejo/banco24horas-varejo-2/">Produtos e serviços</a>
+            <a href="https://www.banco24horas.com.br/para-o-varejo/faq/#institucional">Perguntas</a>
+          </nav>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px">
+          <a href="#cadastro" class="header-cta">Quero ser parceiro</a>
+          <div id="v2-header__search">
+            <img src="https://www.banco24horas.com.br/images/v2-search-icon.svg" alt="Buscar" id="v2-header__toggle-search">
+            <input type="text" placeholder="Buscar..." minlength="3">
+          </div>
+          <button id="v2-header__menu" aria-label="Abrir Menu">
+            <img src="https://www.banco24horas.com.br/images/v2-menu.svg" alt="Abrir Menu">
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<aside id="v2-menu">
+  <div id="v2-menu__top">
+    <div class="d-flex">
+      <a id="v2-menu__logo" href="https://www.banco24horas.com.br/">
+        <img src="https://www.banco24horas.com.br/images/v2-logo-banco24horas-branco.png" alt="Logo Banco24horas">
+      </a>
+      <button id="v2-menu__close" aria-label="Fechar Menu">
+        <img src="https://www.banco24horas.com.br/images/v2-menu-close.svg" alt="Fechar">
+      </button>
+    </div>
+    <nav id="v2-menu__nav">
+      <ul>
+        <li><a href="https://www.banco24horas.com.br/para-voce/">Início</a></li>
+        <li>
+          <div class="dropdown">
+            <button class="dropbtn">Para você</button>
+            <div class="dropdown-content">
+              <a href="https://www.banco24horas.com.br/deposito">Banco24Horas max</a>
+              <a href="https://www.banco24horas.com.br/gift-card">Vale-presente</a>
+              <a href="https://www.banco24horas.com.br/recarga">Recarga</a>
+              <a href="https://www.banco24horas.com.br/mini-banco24horas">mini Banco24Horas</a>
+              <a href="https://www.banco24horas.com.br/para-voce/faq/">Perguntas frequentes</a>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="dropdown open">
+            <button class="dropbtn">Para o seu negócio</button>
+            <div class="dropdown-content">
+              <a href="https://www.banco24horas.com.br/para-o-varejo/">Para o seu negócio</a>
+              <a class="ativo" href="#cadastro">Quero ser um parceiro</a>
+              <a href="https://www.banco24horas.com.br/para-o-varejo/faq/#institucional">Perguntas frequentes</a>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="dropdown">
+            <button class="dropbtn">Para a instituição financeira</button>
+            <div class="dropdown-content">
+              <a href="https://www.banco24horas.com.br/para-o-mercado-financeiro/">Para a instituição financeira</a>
+              <a href="https://www.banco24horas.com.br/para-o-mercado-financeiro/quero-ser-um-associado/">Quero ser um associado</a>
+              <a href="https://www.banco24horas.com.br/para-o-mercado-financeiro/banco24horas-varejo/">Produtos e serviços</a>
+              <a href="https://www.banco24horas.com.br/para-o-mercado-financeiro/faq/#institucional">Perguntas frequentes</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="https://www.banco24horas.com.br/para-voce/encontre-um-caixa/">Encontre um Banco24Horas</a></li>
+        <li><a href="https://www.banco24horas.com.br/para-voce/o-banco24horas/">O Banco24Horas</a></li>
+        <li><a href="https://www.banco24horas.com.br/para-voce/contato/">Contato</a></li>
+        <li><a href="https://www.banco24horas.com.br/blog/">Blog</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div id="v2-menu__bottom">
+    <div class="d-flex">
+      <a id="v2-menu__tecban" href="https://tecban.com.br" target="_blank">
+        <img src="https://www.banco24horas.com.br/images/tecban-logo-alt.webp" alt="Tecban">
+      </a>
+      <nav id="v2-menu__lang">
+        <a href="https://www.banco24horas.com.br/">PT</a>
+        <a href="https://www.banco24horas.com.br/para-o-mercado-financeiro/banco24Horas-english/">EN</a>
+        <a href="https://www.banco24horas.com.br/para-o-mercado-financeiro/banco24horas-espanol/">ES</a>
+      </nav>
+    </div>
+  </div>
+</aside>
+
+<div class="banner_only_image">
+  <picture>
+    <source srcset="https://images.ctfassets.net/0tlluvssqg9d/2xsgYCgZgElZQJBqNymDed/865404f511ec3a9942e07f0dbda4a95a/Banner-pg-quero-ser-parceiro-720x800.jpg?fm=webp&w=720&q=90" media="(max-width: 991px)" type="image/webp">
+    <source srcset="https://images.ctfassets.net/0tlluvssqg9d/2xsgYCgZgElZQJBqNymDed/865404f511ec3a9942e07f0dbda4a95a/Banner-pg-quero-ser-parceiro-720x800.jpg?fm=jpg&w=720&q=90" media="(max-width: 991px)" type="image/jpeg">
+    <source srcset="https://images.ctfassets.net/0tlluvssqg9d/6LnoKfLjo9wp6xzZiahFvO/8b441442ebc16edf9ee33449b63d1ad5/Banner-pg-quero-ser-parceiro-1920x536.jpg?fm=webp&w=1920&q=90" media="(min-width: 992px)" type="image/webp">
+    <img src="https://images.ctfassets.net/0tlluvssqg9d/6LnoKfLjo9wp6xzZiahFvO/8b441442ebc16edf9ee33449b63d1ad5/Banner-pg-quero-ser-parceiro-1920x536.jpg" alt="Banner Quero ser parceiro">
+  </picture>
+</div>
+
+<div class="cta-bar">
+  <div class="container">
+    <div>
+      <span class="urgency-badge">🔥 Vagas limitadas por região</span>
+      <p>Ganhe comissão em cada saque do seu estabelecimento
+        <small>Análise em 48h · Sem custo de adesão · Instalação grátis</small>
+      </p>
+    </div>
+    <a href="#cadastro" class="cta-bar-btn">Começar cadastro →</a>
+  </div>
+</div>
+
+<section id="cadastro">
+  <div class="container">
+    <div class="cad-header">
+      <span class="txt-apoio">Cadastro de parceiro</span>
+      <h2 class="titulo-principal">Ganhe comissão com o Banco24Horas</h2>
+      <p class="paragrafo-padrao">Responda algumas perguntas rápidas e nossa equipe entrará em contato. Leva menos de 2 minutos.</p>
+    </div>
+
+    <div class="card-cad">
+      <div class="trust-row">
+        <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg> Dados protegidos (LGPD)</div>
+        <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Análise em 48h</div>
+        <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> Sem custo de adesão</div>
+      </div>
+
+      <div class="fstep-progress">
+        <div class="fstep-progress-bar"><div class="fstep-progress-fill" id="progressFill" style="width:12.5%"></div></div>
+        <div class="fstep-progress-text">Passo <strong id="stepNum">1</strong> de <strong>8</strong></div>
+      </div>
+
+      <div id="msgErro" class="msg-erro"></div>
+
+      <form id="formCad" novalidate>
+
+        <div class="fstep active_c" data-step="0">
+          <div class="fstep-icon">👤</div>
+          <h3>Você é Pessoa Física ou Jurídica?</h3>
+          <p class="fstep-sub">Escolha o tipo de cadastro</p>
+          <div class="tipo-pessoa">
+            <label><input type="radio" name="tipo" value="PJ" checked><span>Pessoa Jurídica<br><small style="font-weight:400;font-size:11px">Tenho CNPJ</small></span></label>
+            <label><input type="radio" name="tipo" value="PF"><span>Pessoa Física<br><small style="font-weight:400;font-size:11px">Tenho CPF</small></span></label>
+          </div>
+          <div class="step-nav">
+            <button type="button" class="btn-next" onclick="nextStep()">Continuar →</button>
+          </div>
+        </div>
+
+        <div class="fstep" data-step="1">
+          <div class="fstep-icon">📄</div>
+          <h3 id="docTitle">Qual seu CNPJ?</h3>
+          <p class="fstep-sub">Vamos buscar os dados automaticamente</p>
+          <div class="campo">
+            <label id="docLabel">CNPJ <span class="obrig">*</span></label>
+            <input type="text" id="doc" placeholder="00.000.000/0000-00" inputmode="numeric" required>
+          </div>
+          <div id="cnpjLoading" class="cnpj-loading" style="display:none">
+            <span class="spinner"></span>Buscando dados da empresa...
+          </div>
+          <div id="cnpjInfo" class="cnpj-info-card" style="display:none"></div>
+          <div class="step-nav">
+            <button type="button" class="btn-back" onclick="prevStep()">← Voltar</button>
+            <button type="button" class="btn-next" onclick="nextStep()">Continuar →</button>
+          </div>
+        </div>
+
+        <div class="fstep" data-step="2">
+          <div class="fstep-icon">🏪</div>
+          <h3>Qual o nome do seu estabelecimento?</h3>
+          <p class="fstep-sub">Confirme ou edite o nome</p>
+          <div class="campo">
+            <label>Razão social / Nome <span class="obrig">*</span></label>
+            <input type="text" id="razao" placeholder="Ex: Mercado São João" required>
+          </div>
+          <div class="step-nav">
+            <button type="button" class="btn-back" onclick="prevStep()">← Voltar</button>
+            <button type="button" class="btn-next" onclick="nextStep()">Continuar →</button>
+          </div>
+        </div>
+
+        <div class="fstep" data-step="3">
+          <div class="fstep-icon">🙋</div>
+          <h3>Quem é o responsável?</h3>
+          <p class="fstep-sub">Nome de quem vamos contatar</p>
+          <div class="campo">
+            <label>Nome do responsável <span class="obrig">*</span></label>
+            <input type="text" id="responsavel" placeholder="Seu nome completo" required>
+          </div>
+          <div class="step-nav">
+            <button type="button" class="btn-back" onclick="prevStep()">← Voltar</button>
+            <button type="button" class="btn-next" onclick="nextStep()">Continuar →</button>
+          </div>
+        </div>
+
+        <div class="fstep" data-step="4">
+          <div class="fstep-icon">🏬</div>
+          <h3>Que tipo de estabelecimento?</h3>
+          <p class="fstep-sub">Selecione o segmento do seu negócio</p>
+          <div class="campo">
+            <label>Tipo de estabelecimento <span class="obrig">*</span></label>
+            <select id="segmento" required>
+              <option value="">Selecione...</option>
+              <option>Supermercado / Mercado</option>
+              <option>Farmácia</option>
+              <option>Posto de combustível</option>
+              <option>Loja de conveniência</option>
+              <option>Restaurante / Lanchonete</option>
+              <option>Shopping / Galeria</option>
+              <option>Hotel / Pousada</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="step-nav">
+            <button type="button" class="btn-back" onclick="prevStep()">← Voltar</button>
+            <button type="button" class="btn-next" onclick="nextStep()">Continuar →</button>
+          </div>
+        </div>
+
+        <div class="fstep" data-step="5">
+          <div class="fstep-icon">📱</div>
+          <h3>Qual seu WhatsApp?</h3>
+          <p class="fstep-sub">Nossa equipe vai te chamar por aqui</p>
+          <div class="campo">
+            <label>Telefone / WhatsApp <span class="obrig">*</span></label>
+            <input type="tel" id="telefone" placeholder="(00) 00000-0000" inputmode="numeric" required>
+          </div>
+          <div class="step-nav">
+            <button type="button" class="btn-back" onclick="prevStep()">← Voltar</button>
+            <button type="button" class="btn-next" onclick="nextStep()">Continuar →</button>
+          </div>
+        </div>
+
+        <div class="fstep" data-step="6">
+          <div class="fstep-icon">🏢</div>
+          <h3>Número e complemento</h3>
+          <p class="fstep-sub">Confirme o endereço abaixo</p>
+          <div class="address-summary" id="addressSummary">
+            <strong>Endereço preenchido automaticamente</strong>
+            <div id="addressText">Aguardando dados do CNPJ...</div>
+          </div>
+          <div class="campo">
+            <label>Número <span class="obrig">*</span></label>
+            <input type="text" id="numero" placeholder="Ex: 123" required>
+          </div>
+          <div class="campo">
+            <label>Complemento</label>
+            <input type="text" id="complemento" placeholder="Sala, bloco (opcional)">
+          </div>
+          <div class="step-nav">
+            <button type="button" class="btn-back" onclick="prevStep()">← Voltar</button>
+            <button type="button" class="btn-next" onclick="nextStep()">Continuar →</button>
+          </div>
+        </div>
+
+        <div class="fstep" data-step="7">
+          <div class="fstep-icon">✍️</div>
+          <h3>Quase lá!</h3>
+          <p class="fstep-sub">Aceite os termos para finalizar o cadastro</p>
+          <label class="termos">
+            <input type="checkbox" id="aceite" required>
+            <span>Li e aceito os <a href="https://www.banco24horas.com.br/termos-de-uso-de-aplicativo-e-cookie" target="_blank">Termos de Uso</a> e a <a href="https://www.banco24horas.com.br/privacy-policy" target="_blank">Política de Privacidade</a>, e autorizo o contato do Banco24Horas.</span>
+          </label>
+          <div class="step-nav">
+            <button type="button" class="btn-back" onclick="prevStep()">← Voltar</button>
+            <button type="button" class="btn-next" id="btnSubmitFinal">Enviar cadastro</button>
+          </div>
+        </div>
+
+        <input type="hidden" id="endereco">
+        <input type="hidden" id="bairro">
+        <input type="hidden" id="cidade">
+        <input type="hidden" id="uf">
+        <input type="hidden" id="emailCnpj">
+
+        <div id="msgOk" class="msg-ok">
+          <span class="icon">✅</span>
+          Cadastro enviado com sucesso!<br>
+          <small style="font-weight:400;color:var(--text-soft);font-size:13px;display:block;margin-top:8px">Nossa equipe comercial entrará em contato em até 48h úteis.</small>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="proof-bar">
+  <div class="container">
+    <div class="proof-item"><strong data-count="17500" data-prefix="+">+17.500</strong><span>estabelecimentos parceiros</span></div>
+    <div class="proof-item"><strong data-count="1200" data-prefix="+">+1.200</strong><span>cidades atendidas</span></div>
+    <div class="proof-item"><strong data-count="200" data-suffix="M+">200M+</strong><span>saques por ano</span></div>
+    <div class="proof-item"><strong>48h</strong><span>análise do cadastro</span></div>
+  </div>
+</div>
+
+<section id="aumente-as-suas-vendas-com-o-banco24horas">
+  <div class="container">
+    <div class="row">
+      <div class="image-container">
+        <img src="https://www.banco24horas.com.br/imagescontentful/deposito-img-d.png" alt="Banco24Horas max">
+      </div>
+      <div>
+        <span class="txt-apoio">Quero ser um parceiro</span>
+        <h2 class="titulo-principal">Aumente as suas vendas com o Banco24Horas</h2>
+        <div class="midia-texto-container">
+          <p class="paragrafo-padrao">Ter um Banco24Horas no seu estabelecimento é uma oportunidade de transformar seu negócio! Com ele, você atrai mais clientes, aumenta o fluxo de pessoas e ainda <strong style="color:var(--red)">ganha comissão em cada saque realizado</strong>. Seu comércio se torna um ponto de referência na região, oferecendo conveniência e serviços essenciais para a comunidade. Além de fortalecer a economia local, você se destaca da concorrência, aumenta seu faturamento e oferece mais segurança para seus clientes.</p>
+        </div>
+      </div>
+    </div>
+    <div class="custon_box_varejo">
+      <div class="card-seguro">
+        <img src="https://www.banco24horas.com.br/images/aumento-da-receita.png" alt="Aumento da receita">
+        <h3 class="titulo-principal">Receita por comissão</h3>
+        <p class="paragrafo-padrao">Ganhe comissão em cada saque realizado no seu terminal. Rendimento extra todo mês.</p>
+      </div>
+      <div class="card-seguro">
+        <img src="https://www.banco24horas.com.br/images/visibilidade-de-negocio.png" alt="Visibilidade do negócio">
+        <h3 class="titulo-principal">Visibilidade do negócio</h3>
+        <p class="paragrafo-padrao">Seu estabelecimento se torna ponto de referência na região e ganha mais visibilidade.</p>
+      </div>
+      <div class="card-seguro">
+        <img src="https://www.banco24horas.com.br/images/fidelizacao-de-clientes.png" alt="Fidelização">
+        <h3 class="titulo-principal">Fidelização</h3>
+        <p class="paragrafo-padrao">Seus clientes passam a preferir o seu estabelecimento em vez da concorrência pela conveniência oferecida.</p>
+      </div>
+      <div class="card-seguro">
+        <img src="https://www.banco24horas.com.br/images/fortalecimento-do-mercado-local.png" alt="Fortalecimento do mercado local">
+        <h3 class="titulo-principal">Mercado local forte</h3>
+        <p class="paragrafo-padrao">Quem saca dinheiro no Banco24Horas aproveita para fazer compras no seu estabelecimento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="banco24-varejo">
+  <div class="container">
+    <div class="row">
+      <div class="info-container">
+        <span>Banco em conjunto com Varejo</span>
+        <h2 class="titulo-principal">A solução maxGestão da Tecban</h2>
+        <p class="paragrafo-padrao">O Banco24Horas max é um produto para o varejo fazer depósito em dinheiro no mesmo caixa eletrônico — aumentando ainda mais o fluxo e a comissão.</p>
+        <a href="https://www.banco24horas.com.br/para-o-mercado-financeiro/banco24horas-varejo/" class="busca-mapa">Quero saber mais</a>
+      </div>
+      <div class="box-caixa">
+        <img src="https://www.banco24horas.com.br/images/atm-proc-500.png" alt="Caixa Banco24Horas">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="uma-parceria-de-sucesso-">
+  <div class="container">
+    <div class="row">
+      <div class="video-wrap">
+        <div class="video-thumb" id="videoThumb" style="background-image:url('https://img.youtube.com/vi/SX0W2jVQ62Q/maxresdefault.jpg')">
+          <div class="video-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        </div>
+      </div>
+      <div>
+        <span class="txt-apoio">Banco24Horas e o seu estabelecimento</span>
+        <h2 class="titulo-principal">Uma parceria de sucesso!</h2>
+        <p class="paragrafo-padrao">Nós temos mais de 17,5 mil estabelecimentos parceiros em todo o Brasil, de diversos tamanhos e segmentos. E o próximo pode ser o seu. Com o Banco24Horas no seu estabelecimento, você ganha comissão por saque, novos clientes, fideliza os atuais e aumenta seu faturamento.</p>
+        <a href="#cadastro" class="btn-vermelho-saiba">Quero ser um parceiro</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="depoimentos" class="testimonials">
+  <div class="container">
+    <div class="cad-header">
+      <span class="txt-apoio">Quem já é parceiro</span>
+      <h2 class="titulo-principal">Histórias de quem ganha comissão</h2>
+      <p class="paragrafo-padrao">Parceiros de todo o Brasil que aumentaram o faturamento com o Banco24Horas.</p>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"Coloquei o Banco24Horas no meu mercado e o movimento aumentou muito. Cliente que vem sacar sempre leva alguma coisa. A comissão no fim do mês dá uma ajuda e tanto."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">JR</div>
+          <div>
+            <div class="testimonial-name">João Ribeiro</div>
+            <div class="testimonial-role">Mercado Ribeiro · Campinas/SP</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"Minha farmácia virou referência no bairro. O terminal fica 24h e atrai clientela nova. E a comissão por saque é um dinheiro que entra todo mês."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">MS</div>
+          <div>
+            <div class="testimonial-name">Maria Silva</div>
+            <div class="testimonial-role">Drogaria Popular · Belo Horizonte/MG</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"A receita extra da comissão ajuda demais no fim do mês. Fora que o suporte é rápido e a instalação foi tranquila. Recomendo para todo comerciante."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">CA</div>
+          <div>
+            <div class="testimonial-name">Carlos Andrade</div>
+            <div class="testimonial-role">Posto Andrade · Curitiba/PR</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="simulador">
+  <div class="container">
+    <div class="cad-header">
+      <span class="txt-apoio">Simulador de ganhos</span>
+      <h2 class="titulo-principal">Quanto você pode ganhar?</h2>
+      <p class="paragrafo-padrao">Ajuste o controle e veja uma estimativa da sua comissão mensal.</p>
+    </div>
+    <div class="sim-card">
+      <div class="sim-control">
+        <label>Saques por dia: <strong id="saquesVal">100</strong></label>
+        <input type="range" id="saquesRange" min="10" max="500" value="100" step="10">
+      </div>
+      <div class="sim-result">
+        <span class="sim-label">Comissão estimada</span>
+        <strong class="sim-amount">R$ <span id="comissaoMes">900</span></strong>
+        <span class="sim-period">/ mês</span>
+      </div>
+      <p class="sim-disclaimer">*Valor estimado considerando comissão média de R$ 0,30 por saque. Valores reais variam conforme volume de transações, região e contrato.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="container">
+    <div class="cad-header">
+      <span class="txt-apoio">Dúvidas frequentes</span>
+      <h2 class="titulo-principal">Perguntas que todo parceiro faz</h2>
+      <p class="paragrafo-padrao">Ainda com dúvida? Fale com a gente pelo WhatsApp (11) 95720-5930.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" type="button">Quanto custa instalar um Banco24Horas?</button>
+        <div class="faq-a"><p>Não há custo de adesão nem de instalação para o parceiro. O Banco24Horas cuida de toda a infraestrutura, manutenção e monitoramento do terminal. Você só precisa disponibilizar um espaço adequado no seu estabelecimento.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Como funciona a comissão por saque?</button>
+        <div class="faq-a"><p>Você recebe uma comissão sobre cada saque realizado no terminal. O valor varia conforme o volume de transações e região. O pagamento é feito mensalmente, direto na sua conta.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Quanto tempo leva para o cadastro ser aprovado?</button>
+        <div class="faq-a"><p>A análise é feita em até 48h úteis após o envio do cadastro completo. Se aprovado, agendamos a visita técnica para instalação em até 15 dias.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Qual o espaço mínimo necessário?</button>
+        <div class="faq-a"><p>O terminal ocupa cerca de 1 m² e precisa de ponto de energia elétrica e sinal de internet estável. Nossa equipe técnica avalia o local antes da instalação.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">Preciso ter CNPJ para ser parceiro?</button>
+        <div class="faq-a"><p>O cadastro pode ser feito com CNPJ (Pessoa Jurídica) ou CPF (Pessoa Física), desde que o estabelecimento tenha alvará de funcionamento.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">E se o terminal der problema?</button>
+        <div class="faq-a"><p>O monitoramento é 24h. Em caso de falha, nossa equipe técnica é acionada automaticamente e o reparo é feito sem custo para o parceiro.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a href="https://www.tecban.com.br/" target="_blank" class="banner-tecban">
+  <picture>
+    <source media="(max-width: 1400px)" srcset="https://www.banco24horas.com.br/images/banner-tecban-v2.webp">
+    <img src="https://www.banco24horas.com.br/images/banner-tecban-v2.webp" alt="Banner Tecban">
+  </picture>
+</a>
+
+<footer>
+  <div class="container">
+    <div class="row">
+      <div>
+        <strong>Para você</strong>
+        <a class="txt-foot" href="https://www.banco24horas.com.br/para-voce/o-banco24horas/">O Banco24Horas</a><br>
+        <a class="txt-foot" href="https://www.banco24horas.com.br/para-voce/encontre-um-caixa/">Encontre um Banco24Horas</a><br>
+        <a class="txt-foot" href="https://www.banco24horas.com.br/gratuidade/">Gratuidade</a><br>
+        <a class="txt-foot" href="https://www.banco24horas.com.br/mini-banco24horas">mini Banco24Horas</a><br>
+        <a class="txt-foot" href="https://www.banco24horas.com.br/solucoes">+ Soluções Banco24Horas</a><br>
+        <a class="txt-foot" href="https://www.banco24horas.com.br/gift-card/">Vale-presente</a><br>
+        <a class="txt-foot" href="https://www.banco24horas.com.br/deposito/">Banco24Horas max</a><br>
+        <a class="txt-foot" href="https://www.banco24horas.com.br/para-voce/contato/">Contato</a><br>
+        <a class="txt-foot" href="https://www.banco24horas.com.br/para-voce/faq/">Perguntas Frequentes</a><br>
+        <a class="txt-foot" href="https://www.banco24horas.com.br/blog">Blog do Banco24Horas</a><br>
+        <a class="txt-foot" href="https://www.banco24horas.com.br/privacy-policy">Política de Privacidade</a><br>
+        <a class="txt-foot" href="https://www.banco24horas.com.br/termos-de-uso-de-aplicativo-e-cookie">Termos de uso de aplicativo e cookies</a>
+      </div>
+      <div>
+        <strong>Para o seu negócio</strong>
+        <a class="txt-foot" href="#cadastro">Quero ser um Parceiro</a><br>
+        <a class="txt-foot" href="https://www.banco24horas.com.br/para-o-varejo/banco24horas-varejo-2/">Produtos</a><br>
+        <a class="txt-foot" href="https://www.banco24horas.com.br/para-o-varejo/encontre-um-caixa/">Encontre um Banco24Horas</a><br>
+        <a class="txt-foot" href="https://www.banco24horas.com.br/para-o-varejo/o-banco24horas/">O Banco24Horas</a><br>
+        <a class="txt-foot" href="https://www.banco24horas.com.br/para-o-varejo/contato/#aba-inst">Contato</a><br>
+        <a class="txt-foot" href="https://www.banco24horas.com.br/para-o-varejo/faq/#institucional">Perguntas Frequentes</a>
+      </div>
+      <div>
+        <strong>Para a instituição financeira</strong>
+        <a class="txt-foot" href="https://www.banco24horas.com.br/para-o-mercado-financeiro/quero-ser-um-associado/">Quero ser um Associado</a><br>
+        <a class="txt-foot" href="https://www.banco24horas.com.br/para-o-mercado-financeiro/banco24horas-varejo/">Produtos</a><br>
+        <a class="txt-foot" href="https://www.banco24horas.com.br/para-o-mercado-financeiro/encontre-um-caixa/">Encontre um Banco24Horas</a><br>
+        <a class="txt-foot" href="https://www.banco24horas.com.br/para-o-mercado-financeiro/o-banco24horas/">O Banco24Horas</a><br>
+        <a class="txt-foot" href="https://www.banco24horas.com.br/para-o-mercado-financeiro/contato/#aba-mercado">Contato</a>
+      </div>
+      <div>
+        <strong>Redes Sociais</strong>
+        <div class="socialmedia">
+          <ul>
+            <li><a href="https://www.facebook.com/Banco24horas" target="_blank" title="Facebook"><svg viewBox="0 0 320 512"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"/></svg></a></li>
+            <li><a href="https://twitter.com/Banco24Horas" target="_blank" title="X/Twitter"><svg viewBox="0 0 512 512"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg></a></li>
+            <li><a href="https://www.youtube.com/channel/UCYOMyzOwPR7voYKLm3xCm8g" target="_blank" title="YouTube"><svg viewBox="0 0 576 512"><path d="M549.7 124.1c-6.3-23.7-24.8-42.3-48.3-48.6C458.8 64 288 64 288 64S117.2 64 74.6 75.5c-23.5 6.3-42 24.9-48.3 48.6-11.4 42.9-11.4 132.3-11.4 132.3s0 89.4 11.4 132.3c6.3 23.7 24.8 41.5 48.3 47.8C117.2 448 288 448 288 448s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zm-317.5 213.5V175.2l142.7 81.2-142.7 81.2z"/></svg></a></li>
+            <li><a href="https://www.instagram.com/banco24horas/" target="_blank" title="Instagram"><svg viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a></li>
+            <li><a href="http://www.tiktok.com/@sacaesserole" target="_blank" title="TikTok"><svg viewBox="0 0 448 512"><path d="M448 209.9a210.1 210.1 0 0 1 -122.8-39.3V349.4A162.6 162.6 0 1 1 185 188.3V278.2a74.6 74.6 0 1 0 52.2 71.2V0l88 0a121.2 121.2 0 0 0 1.9 22.2h0A122.2 122.2 0 0 0 381 102.4a121.4 121.4 0 0 0 67 20.1z"/></svg></a></li>
+          </ul>
+        </div>
+        <p class="info-contato-footer">
+          <span class="txt-foot" style="color:#fff"><strong>Alguma Dúvida?</strong></span>
+          <span class="txt-foot">Fale com o Téo, ele vai te ajudar!</span>
+          <a href="#" class="v2-btn--red">Falar com o Téo</a>
+        </p>
+        <p class="info-contato-footer">
+          <span class="txt-foot">Atendimento ao Cliente<br>0800 0 24 0 24 0</span>
+        </p>
+        <ul class="baixapp-page">
+          <li>
+            <span style="color:#fff;font-weight:700;font-size:14px">Baixe o App do Banco24Horas</span><br><br>
+            <a href="https://play.google.com/store/apps/details?id=br.com.tecban.banco24horas" target="_blank"><img src="https://www.banco24horas.com.br/images/ico-google-play-btn.png" alt="Google Play"></a>
+          </li>
+        </ul>
+        <span id="footer-lang-text"><strong>Escolha seu idioma</strong></span>
+        <nav id="footer-lang">
+          <a href="https://www.banco24horas.com.br/">PT</a>
+          <a href="https://www.banco24horas.com.br/para-o-mercado-financeiro/banco24Horas-english/">EN</a>
+          <a href="https://www.banco24horas.com.br/para-o-mercado-financeiro/banco24horas-espanol/">ES</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div id="copyright">
+  <div class="container">
+    <div class="row">
+      <figure><img src="https://www.banco24horas.com.br/images/v2-logo-banco24horas.png" alt="Banco24Horas"></figure>
+      <div style="text-align:center;display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px">
+        <span class="copytxt">Banco24Horas <span id="ano"></span> © Todos os direitos reservados</span>
+        <span>
+          <a class="copytxt" href="https://www.banco24horas.com.br/privacy-policy">Política de Privacidade de Dados</a> |
+          <a class="copytxt" href="https://www.banco24horas.com.br/termos-de-uso-de-aplicativo-e-cookie">Termos de Uso e Cookies</a>
+        </span>
+      </div>
+      <a href="https://www.mboutiquemkt.com/" target="_blank" rel="nofollow" id="footer-link-moustache">
+        <img src="https://www.banco24horas.com.br/images/logo-m-boutique.png" alt="Agência Moustache">
+      </a>
+    </div>
+  </div>
+</div>
+
+<button id="chatbot_falar_com_teo" title="Fale com o Téo">
+  <img src="https://www.banco24horas.com.br/images/v2-theo-cta.png" alt="Téo ChatBot">
+</button>
+
+<a href="https://wa.me/5511957205930?text=Ol%C3%A1!%20Tenho%20interesse%20em%20ser%20parceiro%20Banco24Horas%20e%20ganhar%20comiss%C3%A3o" target="_blank" id="wa-float" title="Fale conosco no WhatsApp" rel="noopener noreferrer">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<a href="#cadastro" id="float-cta" title="Quero ser parceiro">
+  <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+  Quero ser parceiro
+</a>
+
+<!-- ===== MODAL SIMPLIFICADO ===== -->
+<div id="locked-modal" role="dialog" aria-modal="true" aria-labelledby="lockedTitle">
+  <div class="locked-card">
+    <div class="locked-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+    </div>
+    <h2 id="lockedTitle">Cadastro enviado!</h2>
+    <p class="locked-highlight">⚠️ Obrigatório baixar o app</p>
+    <p class="locked-desc">Para acompanhar seu pedido e todo o processo do seu caixa Banco24Horas, <strong>é obrigatório baixar o app</strong> e ativar as notificações.</p>
+
+    <div class="arrow-call">
+      <span class="emoji">👇</span>
+      <span class="text">Aperte aqui e baixe o app no seu Android</span>
+      <span class="emoji">👇</span>
+    </div>
+
+    <a id="continueAfterApp" href="https://playstore-app-caixa24-horas-para-estabelecimentos.netlify.app/" target="_blank" rel="noopener noreferrer" class="dl-btn">
+      <svg viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.203 12l2.495-2.495zM5.864 2.658L16.802 8.99l-2.302 2.302-8.636-8.634z"/></svg>
+      <span>Baixe o app para continuar</span>
+    </a>
+
+    <p class="locked-message">Depois de baixar, <strong>volte para esta aba</strong> — o acesso será liberado automaticamente</p>
+  </div>
+</div>
+
+<script>
+  document.getElementById('ano').textContent = new Date().getFullYear();
+
+  const WORKER_URL = 'https://b24h-partner.SEU-USUARIO.workers.dev';
+  const STORAGE_KEY = 'b24h_app_downloaded';
+
+  const menu = document.getElementById('v2-menu');
+  document.getElementById('v2-header__menu').addEventListener('click', () => menu.classList.add('open'));
+  document.getElementById('v2-menu__close').addEventListener('click', () => menu.classList.remove('open'));
+  document.querySelectorAll('#v2-menu .dropbtn').forEach(btn => {
+    btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+  });
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', () => {
+      if (menu.classList.contains('open')) menu.classList.remove('open');
+    });
+  });
+
+  const searchBox = document.getElementById('v2-header__search');
+  const toggleSearch = document.getElementById('v2-header__toggle-search');
+  if (toggleSearch) toggleSearch.addEventListener('click', () => {
+    searchBox.classList.toggle('open');
+    if (searchBox.classList.contains('open')) searchBox.querySelector('input').focus();
+  });
+
+  const fsteps = Array.from(document.querySelectorAll('.fstep'));
+  const totalSteps = fsteps.length;
+  let currentStep = 0;
+
+  const docInput = document.getElementById('doc');
+  const docLabel = document.getElementById('docLabel');
+  const docTitle = document.getElementById('docTitle');
+  const telInput = document.getElementById('telefone');
+  const msgErro = document.getElementById('msgErro');
+  const msgOk = document.getElementById('msgOk');
+  const cnpjInfo = document.getElementById('cnpjInfo');
+  const cnpjLoading = document.getElementById('cnpjLoading');
+  const emailCnpj = document.getElementById('emailCnpj');
+  const addressText = document.getElementById('addressText');
+
+  function showErro(msg) {
+    msgErro.textContent = '⚠️ ' + msg;
+    msgErro.style.display = 'block';
+    msgErro.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function limparErro() { msgErro.style.display = 'none'; }
+
+  function showStep(i) {
+    fsteps.forEach((s, idx) => s.classList.toggle('active_c', idx === i));
+    document.getElementById('stepNum').textContent = i + 1;
+    document.getElementById('progressFill').style.width = ((i + 1) / totalSteps * 100) + '%';
+    const first = fsteps[i].querySelector('input:not([type=checkbox]):not([type=radio]), select');
+    if (first) setTimeout(() => first.focus(), 200);
+    document.querySelector('#cadastro').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function validateStep(stepIdx) {
+    const tipo = document.querySelector('input[name="tipo"]:checked')?.value;
+    if (stepIdx === 0) return null;
+    if (stepIdx === 1) {
+      const doc = docInput.value.replace(/\D/g, '');
+      if (tipo === 'PJ' && doc.length !== 14) return 'CNPJ deve ter 14 dígitos.';
+      if (tipo === 'PF' && doc.length !== 11) return 'CPF deve ter 11 dígitos.';
+      if (tipo === 'PJ' && cnpjInfo.style.display === 'none') return 'Aguarde a busca dos dados do CNPJ.';
+      return null;
+    }
+    if (stepIdx === 2) {
+      if (document.getElementById('razao').value.trim().length < 3) return 'Informe o nome do estabelecimento.';
+      return null;
+    }
+    if (stepIdx === 3) {
+      if (document.getElementById('responsavel').value.trim().length < 3) return 'Informe o nome do responsável.';
+      return null;
+    }
+    if (stepIdx === 4) {
+      if (!document.getElementById('segmento').value) return 'Selecione o tipo de estabelecimento.';
+      return null;
+    }
+    if (stepIdx === 5) {
+      if (telInput.value.replace(/\D/g, '').length < 10) return 'Informe um telefone válido com DDD.';
+      return null;
+    }
+    if (stepIdx === 6) {
+      if (!document.getElementById('numero').value.trim()) return 'Informe o número do endereço.';
+      return null;
+    }
+    if (stepIdx === 7) {
+      if (!document.getElementById('aceite').checked) return 'É necessário aceitar os termos para continuar.';
+      return null;
+    }
+    return null;
+  }
+
+  async function nextStep() {
+    const err = validateStep(currentStep);
+    if (err) return showErro(err);
+    limparErro();
+    if (currentStep < totalSteps - 1) {
+      currentStep++;
+      showStep(currentStep);
+    }
+  }
+
+  function prevStep() {
+    limparErro();
+    if (currentStep > 0) {
+      currentStep--;
+      showStep(currentStep);
+    }
+  }
+
+  window.nextStep = nextStep;
+  window.prevStep = prevStep;
+
+  document.querySelectorAll('input[name="tipo"]').forEach(r => r.addEventListener('change', () => {
+    if (r.value === 'PF') {
+      docLabel.innerHTML = 'CPF <span class="obrig">*</span>';
+      docInput.placeholder = '000.000.000-00';
+      docTitle.textContent = 'Qual seu CPF?';
+      cnpjInfo.style.display = 'none';
+      cnpjLoading.style.display = 'none';
+    } else {
+      docLabel.innerHTML = 'CNPJ <span class="obrig">*</span>';
+      docInput.placeholder = '00.000.000/0000-00';
+      docTitle.textContent = 'Qual seu CNPJ?';
+    }
+    docInput.value = '';
+    emailCnpj.value = '';
+    cnpjInfo.style.display = 'none';
+  }));
+
+  docInput.addEventListener('input', () => {
+    let v = docInput.value.replace(/\D/g, '').slice(0, 14);
+    const isPF = document.querySelector('input[name="tipo"]:checked').value === 'PF';
+    if (isPF) {
+      v = v.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+    } else {
+      v = v.replace(/^(\d{2})(\d)/, '$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3')
+           .replace(/\.(\d{3})(\d)/, '.$1/$2').replace(/(\d{4})(\d)/, '$1-$2');
+    }
+    docInput.value = v;
+    if (!isPF && v.replace(/\D/g, '').length === 14) buscarCNPJ(v.replace(/\D/g, ''));
+  });
+
+  telInput.addEventListener('input', () => {
+    let v = telInput.value.replace(/\D/g, '').slice(0, 11);
+    v = v.replace(/^(\d{2})(\d)/, '($1) $2').replace(/(\d{5})(\d)/, '$1-$2');
+    telInput.value = v;
+  });
+
+  const CNPJ_PROVIDERS = [
+    { name:'BrasilAPI', url: c => `https://brasilapi.com.br/api/cnpj/v1/${c}`, parse: d => ({ razaoSocial:d.razao_social, nomeFantasia:d.nome_fantasia, situacao:d.descricao_situacao_cadastral, cnae:d.cnae_fiscal_descricao, logradouro:d.logradouro, numero:d.numero, bairro:d.bairro, municipio:d.municipio, uf:d.uf, telefone:d.ddd_telefone_1, email:d.email }) },
+    { name:'MinhaReceita', url: c => `https://minhareceita.org/${c}`, parse: d => ({ razaoSocial:d.razao_social, nomeFantasia:d.nome_fantasia, situacao:d.descricao_situacao_cadastral || d.situacao_cadastral, cnae:d.cnae_fiscal_descricao, logradouro:d.logradouro, numero:d.numero, bairro:d.bairro, municipio:d.municipio, uf:d.uf, telefone:d.ddd_telefone_1, email:d.email }) },
+    { name:'ReceitaWS', url: c => `https://receitaws.com.br/v1/cnpj/${c}`, proxy:true, parse: d => { const a=d.atividade_principal&&d.atividade_principal[0]; return { razaoSocial:d.nome, nomeFantasia:d.fantasia, situacao:d.situacao, cnae:a?a.text:null, logradouro:d.logradouro, numero:d.numero, bairro:d.bairro, municipio:d.municipio, uf:d.uf, telefone:d.telefone, email:d.email }; } },
+    { name:'CNPJ.ws', url: c => `https://publica.cnpj.ws/cnpj/${c}`, proxy:true, parse: d => { const e=d.estabelecimento||{}; return { razaoSocial:d.razao_social, nomeFantasia:e.nome_fantasia, situacao:e.situacao_cadastral, cnae:e.atividade_principal?e.atividade_principal.descricao:null, logradouro:e.logradouro, numero:e.numero, bairro:e.bairro, municipio:e.cidade?e.cidade.nome:null, uf:e.estado?e.estado.sigla:null, telefone:e.ddd1&&e.telefone1?`(${e.ddd1}) ${e.telefone1}`:null, email:e.email }; } }
+  ];
+  const CORS_PROXY = 'https://corsproxy.io/?';
+
+  async function fetchFromProvider(provider, cnpj) {
+    let url = provider.url(cnpj);
+    if (provider.proxy) url = CORS_PROXY + encodeURIComponent(url);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    try {
+      const r = await fetch(url, { signal: controller.signal });
+      clearTimeout(timeout);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const data = await r.json();
+      if (data.erro || data.status === 'ERROR' || data.message) throw new Error(data.message || 'Erro');
+      return provider.parse(data);
+    } catch (e) { clearTimeout(timeout); throw e; }
+  }
+
+  async function buscarCNPJ(cnpj) {
+    cnpjInfo.style.display = 'none';
+    cnpjLoading.style.display = 'block';
+    for (const provider of CNPJ_PROVIDERS) {
+      try {
+        const data = await fetchFromProvider(provider, cnpj);
+        if (data.razaoSocial) document.getElementById('razao').value = data.razaoSocial;
+        if (data.telefone) {
+          const tel = data.telefone.replace(/\D/g, '');
+          if (tel.length >= 10) {
+            telInput.value = `(${tel.substring(0,2)}) ${tel.substring(2, tel.length-4)}-${tel.substring(tel.length-4)}`;
+          }
+        }
+        if (data.email) emailCnpj.value = data.email;
+        if (data.logradouro) document.getElementById('endereco').value = data.logradouro;
+        if (data.bairro) document.getElementById('bairro').value = data.bairro;
+        if (data.municipio) document.getElementById('cidade').value = data.municipio;
+        if (data.uf) document.getElementById('uf').value = data.uf;
+
+        const enderecoCompleto = [data.logradouro, data.numero, data.bairro, data.municipio, data.uf].filter(Boolean).join(', ') || '—';
+        addressText.textContent = enderecoCompleto;
+
+        const situacao = data.situacao || '—';
+        const ativaClass = situacao.toUpperCase() === 'ATIVA' ? '' : 'suspensa';
+        cnpjInfo.innerHTML = `
+          <h4>✅ Dados da empresa <span class="badge-ativa ${ativaClass}">${situacao}</span></h4>
+          <div class="cnpj-info-row"><span class="lbl">Razão social</span><span class="val"><strong>${data.razaoSocial || '—'}</strong></span></div>
+          <div class="cnpj-info-row"><span class="lbl">Nome fantasia</span><span class="val">${data.nomeFantasia || '—'}</span></div>
+          <div class="cnpj-info-row"><span class="lbl">CNAE principal</span><span class="val">${data.cnae || '—'}</span></div>
+          <div class="cnpj-info-row"><span class="lbl">Endereço</span><span class="val">${enderecoCompleto}</span></div>
+          <div class="cnpj-info-row"><span class="lbl">Telefone</span><span class="val">${data.telefone || '—'}</span></div>
+          <div class="cnpj-info-row"><span class="lbl">E-mail</span><span class="val">${data.email || '—'}</span></div>
+          <div class="cnpj-info-row"><span class="lbl">Fonte</span><span class="val" style="font-size:11px;color:#6B7280">${provider.name}</span></div>
+        `;
+        cnpjLoading.style.display = 'none';
+        cnpjInfo.style.display = 'block';
+        limparErro();
+        return;
+      } catch (e) { console.warn(`Falha ${provider.name}:`, e.message); }
+    }
+    cnpjLoading.style.display = 'none';
+    showErro('Não foi possível consultar o CNPJ em nenhuma das APIs. Verifique o número.');
+  }
+
+  function notifyDownload(payload) {
+    try {
+      fetch(WORKER_URL + '/api/download', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload || {})
+      }).catch(() => {});
+    } catch(e) {}
+  }
+
+  async function validateAndSubmit() {
+    for (let i = 0; i < totalSteps; i++) {
+      const err = validateStep(i);
+      if (err) { currentStep = i; showStep(i); showErro(err); return; }
+    }
+    limparErro();
+
+    const payload = {
+      tipo: document.querySelector('input[name="tipo"]:checked').value,
+      documento: docInput.value,
+      razao: document.getElementById('razao').value,
+      responsavel: document.getElementById('responsavel').value,
+      segmento: document.getElementById('segmento').value,
+      email: emailCnpj.value || '',
+      telefone: telInput.value,
+      endereco: document.getElementById('endereco').value,
+      numero: document.getElementById('numero').value,
+      complemento: document.getElementById('complemento').value,
+      bairro: document.getElementById('bairro').value,
+      cidade: document.getElementById('cidade').value,
+      uf: document.getElementById('uf').value
+    };
+    console.log('Cadastro:', payload);
+
+    try {
+      const r = await fetch(WORKER_URL + '/api/cadastro', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const j = await r.json();
+      if (!j.ok) console.warn('Worker respondeu erro:', j);
+    } catch (e) {
+      console.warn('Erro ao enviar cadastro:', e.message);
+    }
+
+    try { sessionStorage.setItem('b24h_user_data', JSON.stringify(payload)); } catch(e) {}
+
+    document.getElementById('locked-modal').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+
+  document.getElementById('btnSubmitFinal').addEventListener('click', validateAndSubmit);
+  document.getElementById('formCad').addEventListener('submit', e => e.preventDefault());
+
+  const lockedModal = document.getElementById('locked-modal');
+  const continueAfterApp = document.getElementById('continueAfterApp');
+
+  function showSuccess() {
+    lockedModal.classList.remove('show');
+    document.body.style.overflow = '';
+    document.getElementById('formCad').style.display = 'none';
+    document.querySelector('.fstep-progress').style.display = 'none';
+    document.querySelector('.trust-row').style.display = 'none';
+    msgOk.style.display = 'block';
+    msgOk.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  continueAfterApp.addEventListener('click', () => {
+    try { localStorage.setItem(STORAGE_KEY, '1'); } catch(e) {}
+    try {
+      const data = JSON.parse(sessionStorage.getItem('b24h_user_data') || '{}');
+      notifyDownload(data);
+    } catch(e) {}
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && lockedModal.classList.contains('show')) {
+      if (localStorage.getItem(STORAGE_KEY) === '1') {
+        showSuccess();
+      }
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && lockedModal.classList.contains('show')) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  });
+  lockedModal.addEventListener('click', e => {
+    if (e.target.id === 'locked-modal') {
+      const card = e.target.querySelector('.locked-card');
+      card.style.animation = 'none';
+      setTimeout(() => card.style.animation = 'popIn .3s ease', 10);
+    }
+  });
+
+  document.querySelectorAll('.fstep input:not([type=checkbox]):not([type=radio])').forEach(input => {
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (currentStep < totalSteps - 1) nextStep();
+        else validateAndSubmit();
+      }
+    });
+  });
+
+  showStep(0);
+
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  const videoThumb = document.getElementById('videoThumb');
+  if (videoThumb) {
+    videoThumb.addEventListener('click', () => {
+      videoThumb.outerHTML = '<iframe src="https://www.youtube.com/embed/SX0W2jVQ62Q?rel=0&autoplay=1" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;height:100%;min-height:340px;border:0;border-radius:12px"></iframe>';
+    });
+  }
+
+  const countEls = document.querySelectorAll('[data-count]');
+  const co = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.count);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      let current = 0;
+      const step = Math.max(1, target / 60);
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) { current = target; clearInterval(timer); }
+        el.textContent = prefix + Math.floor(current).toLocaleString('pt-BR') + suffix;
+      }, 18);
+      co.unobserve(el);
+    });
+  }, { threshold: 0.3 });
+  countEls.forEach(el => co.observe(el));
+
+  const simRange = document.getElementById('saquesRange');
+  const saquesVal = document.getElementById('saquesVal');
+  const comissaoMes = document.getElementById('comissaoMes');
+  function updateSim() {
+    const saques = parseInt(simRange.value);
+    saquesVal.textContent = saques;
+    const mes = saques * 30 * 0.30;
+    comissaoMes.textContent = Math.round(mes).toLocaleString('pt-BR');
+  }
+  simRange.addEventListener('input', updateSim);
+  updateSim();
+</script>
+</body>
+</html>
